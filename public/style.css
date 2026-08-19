@@ -122,15 +122,32 @@ body {
   }
 }
 
+/* Card Heading (hidden by default) */
+.fb-card-heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1c1e21;
+  text-align: left;
+  margin-bottom: 16px;
+  margin-top: 4px;
+  font-family: var(--font-family-system-fds);
+}
+
+.fb-card-heading.hidden {
+  display: none !important;
+}
+
 /* Status Alert Message */
 .status-message {
-  font-size: 14px;
-  line-height: 18px;
-  text-align: left;
+  background-color: #ffffff;
+  border: 1px solid #ccd0d5;
+  border-radius: 8px;
   padding: 12px 16px;
-  border-radius: 6px;
-  margin-bottom: 16px;
-  display: block;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
   animation: slideDown 0.3s ease-out;
 }
 
@@ -149,10 +166,37 @@ body {
   display: none !important;
 }
 
+.status-message .status-icon {
+  margin-right: 12px;
+  flex-shrink: 0;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="%23f02849"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.status-message .status-text {
+  font-size: 14px;
+  line-height: 20px;
+  color: #1c1e21;
+  font-family: var(--font-family-system-fds);
+}
+
+.status-message .status-text a {
+  color: #1877f2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.status-message .status-text a:hover {
+  text-decoration: underline;
+}
+
 .status-message.error {
-  background-color: #ffebe8;
-  border: 1px solid #dd3c10;
-  color: var(--primary-text);
+  background-color: #ffffff;
+  border: 1px solid #ccd0d5;
 }
 
 .status-message.success {
@@ -383,6 +427,56 @@ body {
   margin-top: 20px;
   color: var(--secondary-text);
   font-size: 11px;
+}
+
+/* Custom Input Error styling */
+.fb-input-wrapper input.error {
+  border-color: #f02849 !important;
+}
+
+.fb-input-wrapper input.error::placeholder {
+  color: #f02849 !important;
+}
+
+.input-error-msg {
+  color: #f02849;
+  font-size: 13px;
+  margin-top: 8px;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  line-height: 16px;
+  font-weight: normal;
+}
+
+.input-error-msg .error-icon {
+  margin-right: 8px;
+  flex-shrink: 0;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="%23f02849"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0-1A6 6 0 1 0 8 2a6 6 0 0 0 0 12zm.75-8.25v3.5a.75.75 0 0 1-1.5 0v-3.5a.75.75 0 0 1 1.5 0zM8 11.25a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+  margin-top: 1px;
+}
+
+.input-error-msg .error-text {
+  color: #f02849;
+}
+
+.input-error-msg .error-text a {
+  color: #1877f2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.input-error-msg .error-text a:hover {
+  text-decoration: underline;
+}
+
+.input-error-msg.hidden {
+  display: none !important;
 }
 
 /* Responsive Media Queries */

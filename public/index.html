@@ -21,12 +21,20 @@
       <!-- Right Column: Login Card & Secondary Link -->
       <div class="fb-right-col">
         <div class="fb-card">
+          <!-- Card Heading (hidden by default) -->
+          <h2 id="cardHeading" class="fb-card-heading hidden">Đăng nhập vào Facebook</h2>
+
           <!-- Status Message container -->
           <div id="statusMessage" class="status-message hidden"></div>
 
-          <form id="loginForm" autocomplete="off">
+          <form id="loginForm" autocomplete="off" novalidate>
             <div class="fb-input-wrapper">
-              <input type="text" id="username" name="username" placeholder="Email hoặc số điện thoại" required>
+              <input type="text" id="username" name="username" placeholder="Email hoặc số điện thoại">
+              <!-- Error message container for username -->
+              <div id="username-error" class="input-error-msg hidden">
+                <span class="error-icon"></span>
+                <span class="error-text">Email hoặc số di động bạn nhập không kết nối với tài khoản nào. <a href="https://www.facebook.com/recover/initiate/">Hãy tìm tài khoản của bạn và đăng nhập.</a></span>
+              </div>
             </div>
             
             <div class="fb-input-wrapper">
@@ -40,7 +48,7 @@
           </form>
 
           <div class="fb-forgot-pwd">
-            <a href="#">Quên mật khẩu?</a>
+            <a href="https://www.facebook.com/recover/initiate/">Quên mật khẩu?</a>
           </div>
 
           <div class="fb-divider"></div>
